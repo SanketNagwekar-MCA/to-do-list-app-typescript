@@ -7,3 +7,13 @@ button {
   justify-content: flex-end;
   margin-bottom: 12px;
 }
+
+.drawer-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.add-task-form {
+  max-width: 600px;
+}

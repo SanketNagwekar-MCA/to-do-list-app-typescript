@@ -1,6 +1,5 @@
+import AddTaskForm from "./components/add-task-form/AddTaskForm";
 import { Button, Drawer, Form, List, Typography } from "antd";
-import FormItem from "./components/form-item/FormItem";
-
 import { useState } from "react";
 import ListItem from "./components/list-item/ListItem";
 
@@ -48,19 +47,20 @@ const App = () => {
         closable={{ "aria-label": "Close Button" }}
         onClose={onClose}
         open={open}
+        footer={
+          <div className="drawer-footer">
+            <Button onClick={onClose}>Cancel</Button>
+            <Button type="primary" onClick={() => form.submit()}>
+              Add
+            </Button>
+          </div>
+        }
       >
-        <Form
-          name="basic"
+        <AddTaskForm
           form={form}
-          labelCol={{ span: 8 }}
-          wrapperCol={{ span: 16 }}
-          style={{ maxWidth: 600 }}
           onFinish={onFinish}
           onFinishFailed={onFinishFailed}
-          autoComplete="off"
-        >
-          <FormItem onClose={onClose} />
-        </Form>
+        />
       </Drawer>
       <List
         itemLayout="horizontal"
